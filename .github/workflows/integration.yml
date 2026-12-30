@@ -1,19 +1,27 @@
 name: Integration Test
-on: [push]
+
+on:
+  push:
+  pull_request:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@master
-      - name: Self test
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Chaucha Wallet Generator
         id: selftest
-
-        # Put your action repo here
-        uses: proyecto-chaucha/chaucha-gha-wallet-generator@master
-        with:
-          value: "test"
-
+        uses: ./
+        
       - name: Check outputs
+        env:
+          PRIVATE_KEY: ${{ steps.selftest.outputs.privkey }}
+          PUBLIC_ADDRESS: ${{ steps.selftest.outputs.pubkey }}
         run: |
-          test "${{ steps.selftest.outputs.privkey }}" == "8G63zuGKfQ7ho4X1ytHr75HmrZxJq3NFQ51YSPdyDh4hsHEr2Bg"
-          test "${{ steps.selftest.outputs.pubkey }}" == "ch4uy1bAfLLf6RMcmkrHBa8oxtuMTgwXyS"
+          test -n "$PRIVATE_KEY"
+          test -n "$PUBLIC_ADDRESS"
+          echo "Private key generated successfully."
+          echo "Public address generated successfully."

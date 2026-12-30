@@ -1,19 +1,23 @@
-name: "Chaucha.cl Crypto Wallet Generator Github Action"
-description: "Provides a simple function to generate a new Chaucha Wallet Address"
+name: "Chaucha.cl Crypto Wallet Generator"
+description: "Generates a new random Chaucha wallet"
 author: "Camilo Castro <camilo@ninjas.cl>"
+
 branding:
   icon: "code"
   color: "green"
+
 inputs:
   value:
-    description: "String value to create a new wallet address. Empty value will generate a random address."
+    description: "Leave empty to generate a random wallet."
     default: ""
     required: false
+
 outputs:
   privkey:
-    description: "Chaucha Wallet Private Key Address"
+    description: "Wallet private key in WIF format. Keep secret."
   pubkey:
-    description: "Chaucha Wallet Public Key Address"
+    description: "Wallet public address."
+
 runs:
   using: "docker"
   image: "Dockerfile"
